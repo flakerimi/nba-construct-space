@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info:
+  title: BALLDONTLIE - NBA API
+  version: 1.0.0
+  description: NBA endpoints for the BallDontLie API.
+servers:
+  - url: https://api.balldontlie.io
+    description: Production server
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message
+    NBAAdvancedStatsV2:
+      type: object
+      description: Comprehensive NBA advanced stats including tracking data, hustle stats, and defensive metrics
+      properties:
+        id:
+          type: integer
+ 
+
+...[truncated fetched content omitted]

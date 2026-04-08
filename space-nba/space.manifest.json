@@ -1,0 +1,61 @@
+{
+  "id": "nba",
+  "name": "NBA Construct Space",
+  "version": "0.1.0",
+  "description": "Live NBA games, schedules, standings, favorites, and agent-powered basketball context inside Construct.",
+  "author": {
+    "name": "Construct"
+  },
+  "icon": "i-lucide-trophy",
+  "scope": "app",
+  "minConstructVersion": "0.7.0",
+  "navigation": {
+    "label": "NBA",
+    "icon": "i-lucide-trophy",
+    "to": "/",
+    "order": 60
+  },
+  "pages": [
+    {
+      "path": "",
+      "label": "Dashboard",
+      "icon": "i-lucide-home",
+      "default": true
+    },
+    {
+      "path": "/scores",
+      "label": "Scores",
+      "icon": "i-lucide-tv"
+    },
+    {
+      "path": "/standings",
+      "label": "Standings",
+      "icon": "i-lucide-bar-chart-3"
+    },
+    {
+      "path": "/teams",
+      "label": "Teams",
+      "icon": "i-lucide-users"
+    },
+    {
+      "path": "/settings",
+      "label": "Settings",
+      "icon": "i-lucide-settings"
+    }
+  ],
+  "keywords": ["nba", "scores", "basketball", "sports"],
+  "agent": "agent/config.md",
+  "widgets": [
+    {
+      "id": "summary",
+      "name": "NBA Summary",
+      "description": "Quick summary widget for NBA favorites and schedule context.",
+      "icon": "i-lucide-trophy",
+      "defaultSize": "4x1",
+      "sizes": {
+        "2x1": "widgets/summary/2x1.vue",
+        "4x1": "widgets/summary/4x1.vue"
+      }
+    }
+  ]
+}

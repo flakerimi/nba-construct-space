@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { Star, Search } from 'lucide-vue-next'
-import PageHeader from '../components/PageHeader.vue'
-import EmptyState from '../components/EmptyState.vue'
+import { Star, Search, Users, Trophy } from 'lucide-vue-next'
+import { Card, Badge, Button, Input, Empty, ToggleGroup } from '@construct-space/ui'
 import { getStandings } from '../services/nba/provider'
 import { readPreferences, toggleFavoriteTeam } from '../services/nba/preferences'
 import type { StandingsEntry, TeamSummary } from '../types/nba'
@@ -12,7 +11,13 @@ const error = ref('')
 const teams = ref<TeamSummary[]>([])
 const favoriteCodes = ref<string[]>(readPreferences().favoriteTeamCodes)
 const search = ref('')
-const conferenceFilter = ref<'all' | 'East' | 'West'>('all')
+const conferenceFilter = ref('all')
+
+const filterOptions = [
+  { value: 'all', label: 'All' },
+  { value: 'East', label: 'East' },
+  { value: 'West', label: 'West' },
+]
 
 const filteredTeams = computed(() => {
   let result = teams.value
@@ -68,140 +73,144 @@ onMounted(load)
 <template>
   <div class="min-h-full p-4 md:p-6" style="background: var(--app-background); color: var(--app-foreground)">
     <div class="mx-auto flex max-w-5xl flex-col gap-6">
-      <PageHeader title="Teams" description="All 30 NBA teams" />
+
+      <!-- Intro card -->
+      <Card variant="muted">
+        <template #header>
+          <div class="flex items-start gap-3">
+            <Users class="size-5 mt-0.5 shrink-0" style="color: var(--app-muted)" />
+            <div class="min-w-0 flex-1">
+              <h3 class="text-sm tracking-[0.08em] uppercase font-normal leading-tight after:content-['.'] after:text-[var(--app-accent)]" style="color: var(--app-foreground)">
+                Teams
+              </h3>
+              <p class="text-sm mt-0.5" style="color: var(--app-muted)">All 30 NBA teams with standings and favorites.</p>
+            </div>
+          </div>
+        </template>
+        <template #accessory>
+          <Badge :label="`${teams.length} teams`" size="xs" color="info" />
+        </template>
+      </Card>
 
       <!-- Search + filter bar -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div
-          class="flex flex-1 items-center gap-2 rounded-lg border px-3 py-2"
-          style="background: var(--app-surface); border-color: var(--app-border)"
-        >
-          <Search class="h-4 w-4 flex-shrink-0" style="color: var(--app-muted)" />
-          <input
+        <div class="flex-1">
+          <Input
             v-model="search"
-            type="text"
+            size="sm"
             placeholder="Search teams..."
-            class="w-full bg-transparent text-sm outline-none"
-            style="color: var(--app-foreground)"
-          />
+          >
+            <template #leading>
+              <Search class="size-4 shrink-0" style="color: var(--app-muted)" />
+            </template>
+          </Input>
         </div>
 
-        <div class="flex gap-1 rounded-lg p-1" style="background: var(--app-surface)">
-          <button
-            v-for="opt in [{ key: 'all', label: 'All' }, { key: 'East', label: 'East' }, { key: 'West', label: 'West' }] as const"
-            :key="opt.key"
-            class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
-            :style="{
-              background: conferenceFilter === opt.key ? 'var(--app-accent)' : 'transparent',
-              color: conferenceFilter === opt.key ? 'var(--app-accent-foreground)' : 'var(--app-muted)',
-            }"
-            @click="conferenceFilter = opt.key"
-          >
-            {{ opt.label }}
-          </button>
-        </div>
+        <ToggleGroup
+          v-model="conferenceFilter"
+          :options="filterOptions"
+          size="sm"
+        />
       </div>
 
       <!-- Favorites section -->
       <section v-if="favoriteTeams.length > 0 && !search">
-        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider" style="color: var(--app-muted)">
+        <p class="text-[11px] tracking-[0.12em] uppercase font-medium mb-3" style="color: var(--app-muted)">
           Favorites
-        </h2>
+        </p>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <div
+          <Card
             v-for="team in favoriteTeams"
             :key="team.id"
-            class="group flex items-center justify-between rounded-xl border p-4 transition-all hover:shadow-md"
-            style="background: var(--app-surface); border-color: var(--app-accent)"
+            interactive
+            hoverable
           >
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold tracking-wider" style="color: var(--app-accent)">
-                  {{ team.code }}
-                </span>
-                <span class="text-sm font-semibold" style="color: var(--app-foreground)">
-                  {{ team.fullName }}
-                </span>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold tracking-wider" style="color: var(--app-accent)">
+                    {{ team.code }}
+                  </span>
+                  <span class="text-sm font-semibold" style="color: var(--app-foreground)">
+                    {{ team.fullName }}
+                  </span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <Badge :label="team.conference" size="xs" />
+                  <span class="text-xs" style="color: var(--app-muted)">{{ team.division }}</span>
+                  <Badge
+                    v-if="team.wins != null"
+                    :label="`${team.wins}-${team.losses}`"
+                    size="xs"
+                    color="neutral"
+                  />
+                </div>
               </div>
-              <p class="mt-0.5 text-xs" style="color: var(--app-muted)">
-                {{ team.conference }} · {{ team.division }}
-                <span v-if="team.wins != null"> · {{ team.wins }}-{{ team.losses }}</span>
-              </p>
+              <Button
+                variant="ghost"
+                size="xs"
+                icon="lucide:star"
+                title="Remove from favorites"
+                :style="{ color: 'var(--app-accent)' }"
+                @click="toggle(team)"
+              />
             </div>
-            <button
-              class="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-[var(--app-background)]"
-              @click="toggle(team)"
-            >
-              <Star class="h-4 w-4" fill="currentColor" style="color: var(--app-accent)" />
-            </button>
-          </div>
+          </Card>
         </div>
       </section>
 
-      <!-- Loading -->
-      <div v-if="loading" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <div
-          v-for="i in 6"
-          :key="i"
-          class="h-[72px] animate-pulse rounded-xl"
-          style="background: var(--app-surface)"
+      <!-- Empty state -->
+      <Card v-if="!loading && filteredTeams.length === 0">
+        <Empty
+          icon="i-lucide-search"
+          title="No teams found"
+          :description="search ? 'Try a different search term.' : 'No teams available.'"
         />
-      </div>
-
-      <!-- Error -->
-      <div
-        v-else-if="error"
-        class="rounded-xl border p-4 text-center text-sm"
-        style="border-color: var(--app-border); color: #ef4444"
-      >
-        {{ error }}
-      </div>
-
-      <!-- Empty -->
-      <EmptyState
-        v-else-if="filteredTeams.length === 0"
-        title="No teams found"
-        :message="search ? 'Try a different search' : 'No teams available'"
-      />
+      </Card>
 
       <!-- All teams grid -->
-      <section v-else>
-        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider" style="color: var(--app-muted)">
+      <section v-else-if="filteredTeams.length > 0">
+        <p class="text-[11px] tracking-[0.12em] uppercase font-medium mb-3" style="color: var(--app-muted)">
           {{ conferenceFilter === 'all' ? 'All Teams' : `${conferenceFilter}ern Conference` }}
-        </h2>
+        </p>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <div
+          <Card
             v-for="team in filteredTeams"
             :key="team.id"
-            class="group flex items-center justify-between rounded-xl border p-4 transition-all hover:shadow-md"
-            style="background: var(--app-surface); border-color: var(--app-border)"
+            interactive
+            hoverable
           >
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold tracking-wider" style="color: var(--app-accent)">
-                  {{ team.code }}
-                </span>
-                <span class="text-sm font-semibold" style="color: var(--app-foreground)">
-                  {{ team.fullName }}
-                </span>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold tracking-wider" style="color: var(--app-accent)">
+                    {{ team.code }}
+                  </span>
+                  <span class="text-sm font-semibold" style="color: var(--app-foreground)">
+                    {{ team.fullName }}
+                  </span>
+                </div>
+                <div class="mt-1 flex items-center gap-2">
+                  <Badge :label="team.conference" size="xs" />
+                  <span class="text-xs" style="color: var(--app-muted)">{{ team.division }}</span>
+                  <Badge
+                    v-if="team.wins != null"
+                    :label="`${team.wins}-${team.losses}`"
+                    size="xs"
+                    color="neutral"
+                  />
+                </div>
               </div>
-              <p class="mt-0.5 text-xs" style="color: var(--app-muted)">
-                {{ team.conference }} · {{ team.division }}
-                <span v-if="team.wins != null"> · {{ team.wins }}-{{ team.losses }}</span>
-              </p>
-            </div>
-            <button
-              class="flex h-8 w-8 items-center justify-center rounded-lg opacity-0 transition-all group-hover:opacity-100 hover:bg-[var(--app-background)]"
-              :class="{ '!opacity-100': isFav(team.code) }"
-              @click="toggle(team)"
-            >
-              <Star
-                class="h-4 w-4"
-                :fill="isFav(team.code) ? 'currentColor' : 'none'"
-                style="color: var(--app-accent)"
+              <Button
+                variant="ghost"
+                size="xs"
+                :icon="isFav(team.code) ? 'lucide:star' : 'lucide:star'"
+                :title="isFav(team.code) ? 'Remove from favorites' : 'Add to favorites'"
+                :style="{ color: 'var(--app-accent)', opacity: isFav(team.code) ? 1 : 0.3 }"
+                @click="toggle(team)"
               />
-            </button>
-          </div>
+            </div>
+          </Card>
         </div>
       </section>
     </div>

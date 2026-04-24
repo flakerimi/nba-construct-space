@@ -1,4 +1,4 @@
-import { getHomeDashboardData, getTodayGames, getStandings, getTeamProfile, getBoxScore } from './services/nba/provider'
+import { getHomeDashboard, getTodayGames, getStandings, getTeamProfile, getBoxScore } from './services/nba/provider'
 import { readPreferences, toggleFavoriteTeam } from './services/nba/preferences'
 import type { GameSummary, StandingsEntry } from './types/nba'
 
@@ -21,7 +21,7 @@ export const actions = {
     description: 'Get full NBA dashboard: live games, favorites, upcoming, and top standings',
     params: {},
     run: async () => {
-      const data = await getHomeDashboardData()
+      const data = await getHomeDashboard()
       const prefs = readPreferences()
       return {
         live_games: data.liveGames.map(formatGame),

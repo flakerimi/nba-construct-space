@@ -1,7 +1,6 @@
 import type { UserPreferences } from '../../types/nba'
 
 export const NBA_PREFERENCES_KEY = 'nba-space:user-preferences:v1'
-export const NBA_API_KEY_STORAGE_KEY = 'nba-space:balldontlie-api-key:v1'
 
 const fallbackPreferences: UserPreferences = {
   favoriteTeamIds: [],
@@ -81,17 +80,3 @@ export function setThemeDensity(themeDensity: UserPreferences['themeDensity']) {
   return next
 }
 
-export function readBallDontLieApiKey() {
-  if (!hasWindow()) return ''
-  return window.localStorage.getItem(NBA_API_KEY_STORAGE_KEY) ?? ''
-}
-
-export function writeBallDontLieApiKey(apiKey: string) {
-  if (!hasWindow()) return
-  const normalized = apiKey.trim()
-  if (normalized) {
-    window.localStorage.setItem(NBA_API_KEY_STORAGE_KEY, normalized)
-    return
-  }
-  window.localStorage.removeItem(NBA_API_KEY_STORAGE_KEY)
-}

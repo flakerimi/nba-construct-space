@@ -11,18 +11,19 @@
     "validate": "construct validate"
   },
   "peerDependencies": {
-    "vue": "^3.5.0",
-    "pinia": "^3.0.0",
-    "@vueuse/core": "^14.0.0"
+    "vue": "^3.5.33",
+    "pinia": "^3.0.4",
+    "@vueuse/core": "^14.2.1"
   },
   "devDependencies": {
-    "@construct-space/cli": "latest",
-    "@construct-space/sdk": "latest",
-    "@vitejs/plugin-vue": "^5.2.3",
-    "eslint": "^9.39.1",
+    "@construct-space/cli": "^1.4.5",
+    "@construct-space/sdk": "^0.6.0",
+    "@construct-space/ui": "^0.5.2",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "eslint": "^10.2.1",
     "lucide-vue-next": "^1.0.0",
-    "typescript": "^5.9.3",
-    "vite": "^6.3.5",
-    "vue-tsc": "^3.2.5"
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10",
+    "vue-tsc": "^3.2.7"
   }
 }

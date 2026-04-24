@@ -38,6 +38,11 @@
       "icon": "i-lucide-users"
     },
     {
+      "path": "/playoffs",
+      "label": "Playoffs",
+      "icon": "i-lucide-trophy"
+    },
+    {
       "path": "/settings",
       "label": "Settings",
       "icon": "i-lucide-settings"

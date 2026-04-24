@@ -5,7 +5,7 @@ import GameCard from '../components/GameCard.vue'
 import LiveIndicator from '../components/LiveIndicator.vue'
 import PageHeader from '../components/PageHeader.vue'
 import EmptyState from '../components/EmptyState.vue'
-import { getHomeDashboardData } from '../services/nba/provider'
+import { getHomeDashboard } from '../services/nba/provider'
 import { readPreferences, toggleFavoriteTeam } from '../services/nba/preferences'
 import type { HomeDashboardData } from '../types/nba'
 
@@ -25,7 +25,7 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    dashboard.value = await getHomeDashboardData()
+    dashboard.value = await getHomeDashboard()
     favoriteCodes.value = readPreferences().favoriteTeamCodes
   } catch (err) {
     error.value = err instanceof Error ? err.message : 'Unable to load NBA dashboard.'

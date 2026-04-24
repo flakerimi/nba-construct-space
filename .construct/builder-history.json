@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "sessionId": "8cfed5eb-315e-45a6-a7ac-9341165f9663",
+  "messages": [
+    {
+      "id": "msg-1776995596472-1",
+      "role": "user",
+      "content": "lets use apis from here like this https://github.com/Tehes/nba-spielplan",
+      "timestamp": 1776995596472
+    },
+    {
+      "id": "msg-1776995596473-2",
+      "role": "assistant",
+      "content": "{\"version\": \"architect.v1\", \"state\": \"progress\", \"questions\": null, \"title\": null, \"summary\": \"Gathering context from the referenced repo and current project…\", \"decisions\": null, \"docs\": null, \"next_actions\": null, \"message\": null}",
+      "timestamp": 1776995596473,
+      "streaming": false,
+      "blocks": [
+        {
+          "type": "text",
+          "text": "{\"version\": \"architect.v1\", \"state\": \"progress\", \"questions\": null, \"title\": null, \"summary\": \"Gathering context from the referenced repo and current project…\", \"decisions\": null, \"docs\": null, \"next_actions\": null, \"message\": null}"
+        }
+      ]
+    }
+  ],
+  "mode": "plan",
+  "savedAt": 1776995621539
+}

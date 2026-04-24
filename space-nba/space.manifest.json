@@ -1,7 +1,7 @@
 {
   "id": "nba",
   "name": "NBA Construct Space",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Live NBA games, schedules, standings, favorites, and agent-powered basketball context inside Construct.",
   "author": {
     "name": "Construct"
